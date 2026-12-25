@@ -188,7 +188,7 @@ Errors look like `{"error":"not_found","message":"Not found"}`.
 - **Pass a scope to `zcAuth.init` every time.** Without one, version 1.0.1 uses the caller's type instead of admin.
 - **`LIMIT` in ZCQL counts from 1.** `LIMIT 0,50` and `LIMIT 1,50` returned the same rows in the live test. Paging from 0 shows one row twice.
 - **Data Store permissions are per table and role.** They can't say "only this tenant's rows". That's why the function uses admin scope and does the check itself.
-- **A query stops at 300 rows without an error.** `selectAll` in `catalyst.js` keeps asking until it has them all. Page anything that can grow.
+- **A query stops at 300 rows by default, without an error.** `selectAll` in `catalyst.js` keeps asking until it has them all. Page anything that can grow.
 - **The SDK sends a request again when the connection drops, writes included.** In a local test, one `insertRow` went out three times. Members and invitations have a unique column, so they can't double. A project can.
 - **There are no transactions in this code.** Creating a workspace writes two rows. If the second write fails, the code deletes the first. If that also fails, a workspace stays behind that nobody can open.
 - **A conditional `UPDATE` is not a lock.** If only one caller may win, use an insert into a unique column. Members and invitations work that way.
@@ -217,6 +217,10 @@ Billing, deleting a workspace, an audit log and rate limits. For rate limits, lo
 - **Run live, but without a sign-in:** the queries behind workspaces, members, invitations and projects, a project ID from another workspace, and owners stepping down at the same moment. A temporary test function called the same code with made-up user IDs, so the membership check in `app.js` wasn't part of it.
 - **Tested locally only:** the signed-in API, the roles, and one tenant trying to reach another's data through every route. 65 automated tests run the function and the real `@zcatalyst` packages on Node 24 against the stand-in in `dev/`.
 - **Not tested:** the hosted sign-in page, public signup, the browser token and its prefix across the two domains, direct table access by a signed-in user, Security Rules, and the Production environment.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 

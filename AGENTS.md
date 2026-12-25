@@ -43,8 +43,12 @@ Multi-tenant starter on Catalyst by Zoho. One Advanced I/O function in `function
 - Failed calls reject with a plain object `{ statusCode, code, message }`, not an `Error`.
 - A duplicate in a unique column fails with `DUPLICATE_VALUE` and status 409.
 - The SDK resends a request when the connection drops, writes included. A `DUPLICATE_VALUE` can be about your own row, and an empty result from a conditional update can follow your own success. Read the row back before you decide.
-- A SELECT returns at most 300 rows and gives no warning.
+- A SELECT returns at most 300 rows by default and gives no warning.
 - Numbers and IDs come back as strings.
 - ZCQL `UPDATE` returns the rows it changed. An empty array means that the condition didn't match. A conditional UPDATE is not a lock; use an insert into a unique column when only one caller may win.
 - A counter needs a unique column in its table. `Workspaces` and `Projects` have none, so don't put a counter there.
 - `LIMIT` counts from 1. The first page is `LIMIT 1,50`.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
