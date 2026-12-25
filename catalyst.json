@@ -1,0 +1,9 @@
+{
+  "functions": {
+    "source": "functions",
+    "targets": ["api"]
+  },
+  "slate": [
+    { "name": "saas-web", "source": "web" }
+  ]
+}

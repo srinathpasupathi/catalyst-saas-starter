@@ -1,0 +1,33 @@
+{
+  "Workspaces": {
+    "workspace_name": { "type": "Var Char", "mandatory": true },
+    "created_by": { "type": "Var Char", "mandatory": true },
+    "created_ms": { "type": "BigInt", "mandatory": true }
+  },
+  "Members": {
+    "member_key": { "type": "Var Char", "mandatory": true, "unique": true },
+    "workspace_id": { "type": "Var Char", "mandatory": true },
+    "user_id": { "type": "Var Char", "mandatory": true },
+    "member_email": { "type": "Var Char", "mandatory": true },
+    "member_role": { "type": "Var Char", "mandatory": true },
+    "created_ms": { "type": "BigInt", "mandatory": true }
+  },
+  "Invitations": {
+    "invite_key": { "type": "Var Char", "mandatory": true, "unique": true },
+    "token_hash": { "type": "Var Char", "mandatory": true, "unique": true },
+    "workspace_id": { "type": "Var Char", "mandatory": true },
+    "invite_email": { "type": "Var Char", "mandatory": true },
+    "invite_role": { "type": "Var Char", "mandatory": true },
+    "invited_by": { "type": "Var Char", "mandatory": true },
+    "expires_ms": { "type": "BigInt", "mandatory": true }
+  },
+  "Projects": {
+    "workspace_id": { "type": "Var Char", "mandatory": true },
+    "project_name": { "type": "Var Char", "mandatory": true },
+    "project_notes": { "type": "Text", "mandatory": false },
+    "project_status": { "type": "Var Char", "mandatory": true },
+    "created_by": { "type": "Var Char", "mandatory": true },
+    "created_ms": { "type": "BigInt", "mandatory": true },
+    "updated_ms": { "type": "BigInt", "mandatory": true }
+  }
+}

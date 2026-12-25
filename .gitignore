@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.catalystrc
+.build/
+*.log
+.env
+.env.*
+!.env.example
+REPO.json
