@@ -17,7 +17,7 @@ Set up this multi-tenant starter in my own Catalyst project. Read README.md and 
 7. Tell me how to set up Hosted Authentication, and ask if I want Public Signup.
 8. Show me what will be deployed and ask before you deploy. Then run `catalyst deploy --only functions:api`.
 9. Copy web/.env.example to web/.env.production and put the function URL in it.
-   Ask again, then run `catalyst deploy --only slate:saas-web`.
+   Ask again, then run `catalyst deploy slate saas-web`.
 10. Tell me how to add the Slate domain under Authorized Domains with CORS on.
 11. Test it with two accounts: each makes a workspace, and neither can open the other's by its ID.
     I'll do the sign-ins.

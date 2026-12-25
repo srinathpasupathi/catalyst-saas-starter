@@ -134,8 +134,10 @@ To do it yourself, you need a Catalyst project and the Catalyst CLI (`npm instal
 
    ```bash
    cp web/.env.example web/.env.production    # then put your function URL in it
-   catalyst deploy --only slate:saas-web
+   catalyst deploy slate saas-web
    ```
+
+   This waits for the build and shows its log. Read the end of it: `--only slate:` also reports success when the build fails.
 
 7. The web app and the function have different domains. In **Authentication > Whitelisting > Authorized Domains**, add the Slate domain and turn on CORS ([docs](https://docs.catalyst.zoho.com/en/cloud-scale/help/authentication/whitelisting/authorized-domains/implementation/)). The code sends no CORS headers of its own.
 

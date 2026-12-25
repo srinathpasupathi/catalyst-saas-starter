@@ -7,7 +7,7 @@ Multi-tenant starter on Catalyst by Zoho. One Advanced I/O function in `function
 - `npm run setup` installs both parts. Use Node 24 (22 is the minimum).
 - `npm test` runs everything. No Catalyst account is needed.
 - `npm run dev` and `npm run dev:web` run the app locally with made-up users.
-- `catalyst deploy --only functions:api` and `catalyst deploy --only slate:saas-web` deploy. Ask the user first.
+- `catalyst deploy --only functions:api` and `catalyst deploy slate saas-web` deploy. Ask the user first.
 
 ## Layout
 
