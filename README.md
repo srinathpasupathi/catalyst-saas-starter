@@ -1,4 +1,4 @@
-# Multi-tenant SaaS starter
+# Multi-tenant SaaS starter on Catalyst by Zoho
 
 A starter for a multi-tenant web app on [Catalyst by Zoho](https://catalyst.zoho.com/): sign-in, workspaces, roles, invitations and one sample resource, with tests that try to read and change another tenant's data through every endpoint.
 
@@ -217,6 +217,15 @@ Billing, deleting a workspace, an audit log and rate limits. For rate limits, lo
 - **Run live, but without a sign-in:** the queries behind workspaces, members, invitations and projects, a project ID from another workspace, and owners stepping down at the same moment. A temporary test function called the same code with made-up user IDs, so the membership check in `app.js` wasn't part of it.
 - **Tested locally only:** the signed-in API, the roles, and one tenant trying to reach another's data through every route. 65 automated tests run the function and the real `@zcatalyst` packages on Node 24 against the stand-in in `dev/`.
 - **Not tested:** the hosted sign-in page, public signup, the browser token and its prefix across the two domains, direct table access by a signed-in user, Security Rules, and the Production environment.
+
+## Related examples
+
+- [catalyst-expense-approvals](https://github.com/srinathpasupathi/catalyst-expense-approvals): submit, approve and reject expenses with an audit trail
+- [catalyst-helpdesk](https://github.com/srinathpasupathi/catalyst-helpdesk): tickets, replies and internal notes
+- [catalyst-appointment-booking](https://github.com/srinathpasupathi/catalyst-appointment-booking): take bookings without double booking
+- [catalyst-feedback-board](https://github.com/srinathpasupathi/catalyst-feedback-board): collect ideas and votes from visitors
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
